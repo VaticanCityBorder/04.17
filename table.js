@@ -11,16 +11,16 @@ class Table {
     render(questions) {
         this.parent.innerHTML = '';
         this.tbody = createTable(this.headerList, this.parent);
-        for (const q of questions) {
+        questions.forEach(question => {
             const row = createRowForTbody(this.tbody);
-            createTextTableCell(q.question, row);
-            createTextTableCell(q.answer1, row);
-            createTextTableCell(q.answer2, row);
-            createTextTableCell(q.answer3, row);
-            createTextTableCell(q.answer4, row);
-            createTextTableCell(q.rightAnswer, row);
+            createTextTableCell(question.question, row);
+            createTextTableCell(question.answer1, row);
+            createTextTableCell(question.answer2, row);
+            createTextTableCell(question.answer3, row);
+            createTextTableCell(question.answer4, row);
+            createTextTableCell(question.rightAnswer, row);
             createEditTableCell(row);
-        }
+        });
     }
 }
 
